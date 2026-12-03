@@ -555,7 +555,7 @@
 
   async function fetchRecent() {
     let d;
-    try { d = await sp('/me/recently_played?limit=50'); }
+    try { d = await sp('/me/player/recently-played?limit=50'); }
     catch (e) {
       if (/přihlas/i.test(e.message)) throw e;
       log('Naposledy přehrané: ' + (e.status === 403 ? 'chybí oprávnění (klikni na „Povolit čtení oblíbené hudby“)' : e.message), 'warn');
